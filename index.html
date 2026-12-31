@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>元旦祝福</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ===== 第一页 ===== */
+#page1 {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff6b6b, #ffd93d, #ff6b6b);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#page1 h1 {
+    font-size: 28px;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    letter-spacing: 4px;
+}
+
+#page1 .btn {
+    font-size: 20px;
+    padding: 15px 50px;
+    background: rgba(255,255,255,0.25);
+    border: 2px solid #fff;
+    border-radius: 50px;
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    letter-spacing: 6px;
+}
+
+#page1 .btn:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.05);
+}
+
+/* ===== 第二页 ===== */
+#page2 {
+    display: none;
+    height: 100vh;
+    background: linear-gradient(180deg, #1a1a2e, #16213e, #0f3460);
+    position: relative;
+    overflow: hidden;
+}
+
+.blessing {
+    position: absolute;
+    color: #ffd93d;
+    font-size: 18px;
+    font-weight: bold;
+    opacity: 0;
+    white-space: nowrap;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    animation: popIn 0.6s ease forwards;
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0) rotate(-10deg); }
+    60% { opacity: 1; transform: scale(1.2) rotate(5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* 烟花粒子 */
+.firework {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: firework 1s ease-out forwards;
+}
+
+@keyframes firework {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(20); }
+}
+
+/* 底部署名 */
+#signature {
+    position: fixed;
+    bottom: 30px;
+    width: 100%;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    opacity: 0;
+    animation: fadeIn 2s ease 3s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- 第一页 -->
+<div id="page1">
+    <h1>🎊 收到一份元旦祝福 🎊</h1>
+    <div class="btn" onclick="enterPage2()">请查收</div>
+</div>
+
+<!-- 第二页 -->
+<div id="page2">
+    <div id="signature">—— 祝你元旦快乐，万事如意 ——</div>
+</div>
+
+<script>
+// 祝福语列表
+const blessings = [
+    "🎉 元旦快乐！",
+    "✨ 新年新气象",
+    "🌟 愿你万事顺遂",
+    "🎆 岁岁常欢愉",
+    "🎊 年年皆胜意",
+    "💫 前程似锦",
+    "🌈 好运连连",
+    "🎁 心想事成",
+    "🏮 平安喜乐",
+    "🌸 笑口常开",
+    "💰 财源广进",
+    "🚀 步步高升",
+    "🍀 好运常伴",
+    "🎈 无忧无虑",
+    "❤️ 幸福美满",
+    "🌙 好梦常圆",
+    "🎵 喜乐长安",
+    "⭐ 光芒万丈",
+    "🌺 如花似锦",
+    "🎇 璀璨人生",
+    "🍎 平平安安",
+    "🎀 甜甜蜜蜜",
+    "🌻 向阳而生",
+    "🦋 破茧成蝶",
+    "🎓 学有所成",
+    "💎 闪闪发光",
+    "🌊 乘风破浪",
+    "🔥 热血沸腾",
+    "🎪 精彩纷呈",
+    "🏆 旗开得胜",
+    "2026 万事胜意！",
+    "愿你被世界温柔以待",
+    "所有的美好如期而至",
+    "日子常新 未来不远",
+    "所念皆如愿 所行皆坦途"
+];
+
+function enterPage2() {
+    document.getElementById('page1').style.display = 'none';
+    document.getElementById('page2').style.display = 'block';
+    
+    const page2 = document.getElementById('page2');
+    let index = 0;
+    
+    // 逐个弹出祝福语
+    const timer = setInterval(() => {
+        if (index >= blessings.length) {
+            clearInterval(timer);
+            return;
+        }
+        
+        const el = document.createElement('div');
+        el.className = 'blessing';
+        el.innerText = blessings[index];
+        
+        // 随机位置
+        const x = Math.random() * 80 + 5; // 5% ~ 85%
+        const y = Math.random() * 80 + 5;
+        const size = Math.random() * 14 + 14; // 14px ~ 28px
+        const delay = Math.random() * 0.3;
+        const colors = ['#ffd93d', '#ff6b6b', '#6bcb77', '#4ecdc4', '#ff9ff3', '#feca57', '#fff'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        
+        el.style.left = x + '%';
+        el.style.top = y + '%';
+        el.style.fontSize = size + 'px';
+        el.style.color = color;
+        el.style.animationDelay = delay + 's';
+        
+        page2.appendChild(el);
+        index++;
+    }, 200); // 每200ms弹出一个
+    
+    // 背景烟花效果
+    setInterval(() => {
+        createFirework();
+    }, 800);
+}
+
+function createFirework() {
+    const page2 = document.getElementById('page2');
+    const colors = ['#ffd93d', '#ff6b6b', '#6bcb77', '#4ecdc4', '#ff9ff3', '#feca57'];
+    
+    for (let i = 0; i < 8; i++) {
+        const fw = document.createElement('div');
+        fw.className = 'firework';
+        fw.style.left = Math.random() * 100 + '%';
+        fw.style.top = Math.random() * 100 + '%';
+        fw.style.background = colors[Math.floor(Math.random() * colors.length)];
+        fw.style.animationDuration = (Math.random() * 1 + 0.5) + 's';
+        page2.appendChild(fw);
+        
+        setTimeout(() => fw.remove(), 2000);
+    }
+}
+</script>
+</body>
+</html>
