@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>元旦祝福</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ===== 第1页 ===== */
+#page1 {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff6b6b, #ffd93d, #ff6b6b);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#page1 h1 {
+    font-size: 26px;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+#page1 .btn {
+    font-size: 20px;
+    padding: 15px 50px;
+    background: rgba(255,255,255,0.25);
+    border: 2px solid #fff;
+    border-radius: 50px;
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    letter-spacing: 6px;
+}
+
+#page1 .btn:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.05);
+}
+
+/* ===== 第2页 ===== */
+#page2 {
+    display: none;
+    height: 100vh;
+    background: linear-gradient(180deg, #1a1a2e, #16213e, #0f3460);
+    position: relative;
+    overflow: hidden;
+}
+
+.blessing {
+    position: absolute;
+    font-size: 18px;
+    font-weight: bold;
+    opacity: 0;
+    white-space: nowrap;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    animation: popIn 0.6s ease forwards;
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0) rotate(-10deg); }
+    60% { opacity: 1; transform: scale(1.2) rotate(5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* 烟花粒子 */
+.firework {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: firework 1s ease-out forwards;
+}
+
+@keyframes firework {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(20); }
+}
+
+/* ===== 第3页 ===== */
+#page3 {
+    display: none;
+    height: 100vh;
+    background: linear-gradient(135deg, #2c1810, #4a2c17, #2c1810);
+    background-size: 400% 400%;
+    animation: gradientShift 4s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 宣纸纹理效果 */
+#page3::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255,248,220,0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255,248,220,0.03) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* 红色印章 */
+.seal {
+    position: absolute;
+    bottom: 60px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    border: 2px solid #c0392b;
+    color: #c0392b;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'KaiTi', 'STKaiti', serif;
+    writing-mode: vertical-rl;
+    opacity: 0;
+    animation: sealStamp 0.5s ease 4s forwards;
+}
+
+@keyframes sealStamp {
+    0% { opacity: 0; transform: scale(3); }
+    50% { opacity: 1; transform: scale(0.9); }
+    100% { opacity: 0.8; transform: scale(1); }
+}
+
+/* 书法文字容器 */
+.calligraphy {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 85%;
+}
+
+/* 楷书字体 */
+.calligraphy .line1 {
+    font-family: 'KaiTi', 'STKaiti', 'FZXingKai-Extended', 'FZShuTi', 'LiSu', 'Microsoft YaHei', serif;
+    font-size: clamp(22px, 6vw, 36px);
+    color: #f5e6c8;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: writeText 2s ease 0.5s forwards;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+}
+
+.calligraphy .line2 {
+    font-family: 'KaiTi', 'STKaiti', 'FZXingKai-Extended', 'FZShuTi', 'LiSu', 'Microsoft YaHei', serif;
+    font-size: clamp(18px, 5vw, 30px);
+    color: #e8d5b0;
+    letter-spacing: 3px;
+    line-height: 2;
+    opacity: 0;
+    animation: writeText 2.5s ease 1.5s forwards;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+}
+
+/* 逐字写出的效果 */
+.calligraphy .char {
+    opacity: 0;
+    display: inline-block;
+    animation: writeChar 0.4s ease forwards;
+}
+
+@keyframes writeText {
+    0% { opacity: 0; filter: blur(8px); }
+    100% { opacity: 1; filter: blur(0); }
+}
+
+@keyframes writeChar {
+    0% { opacity: 0; transform: translateY(10px) scale(0.8); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 毛笔划过光效 */
+.brush-glow {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: radial-gradient(circle, rgba(255,220,150,0.8) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: glowMove 3s ease-in-out infinite;
+}
+
+@keyframes glowMove {
+    0%, 100% { transform: translate(0, 0); opacity: 0; }
+    50% { transform: translate(30px, -20px); opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- 第1页 -->
+<div id="page1">
+    <h1>🎊 收到一份元旦祝福 🎊</h1>
+    <div class="btn" onclick="enterPage2()">请查收</div>
+</div>
+
+<!-- 第2页 -->
+<div id="page2"></div>
+
+<!-- 第3页 -->
+<div id="page3">
+    <div class="calligraphy">
+        <div class="line1" id="line1"></div>
+        <div class="line2" id="line2"></div>
+    </div>
+    <div class="seal">元旦<br>贺</div>
+</div>
+
+<script>
+// ===== 第2页祝福语 =====
+const blessings = [
+    "🎉 元旦快乐！", "✨ 新年新气象", "🌟 愿你万事顺遂", "🎆 岁岁常欢愉",
+    "🎊 年年皆胜意", "💫 前程似锦", "🌈 好运连连", "🎁 心想事成",
+    "🏮 平安喜乐", "🌸 笑口常开", "💰 财源广进", "🚀 步步高升",
+    "🍀 好运常伴", "🎈 无忧无虑", "❤️ 幸福美满", "🌙 好梦常圆",
+    "🎵 喜乐长安", "⭐ 光芒万丈", "🌺 如花似锦", "🎇 璀璨人生",
+    "🍎 平平安安", "🎀 甜甜蜜蜜", "🌻 向阳而生", "🦋 破茧成蝶",
+    "🎓 学有所成", "💎 闪闪发光", "🌊 乘风破浪", "🔥 热血沸腾",
+    "🎪 精彩纷呈", "🏆 旗开得胜", "2026 万事胜意！", "愿你被世界温柔以待",
+    "所有的美好如期而至", "日子常新 未来不远", "所念皆如愿 所行皆坦途"
+];
+
+let page2Timer = null;
+let fireworkTimer = null;
+
+function enterPage2() {
+    document.getElementById('page1').style.display = 'none';
+    document.getElementById('page2').style.display = 'block';
+    
+    const page2 = document.getElementById('page2');
+    let index = 0;
+    
+    // 逐个弹出祝福语
+    page2Timer = setInterval(() => {
+        if (index >= blessings.length) {
+            clearInterval(page2Timer);
+            // 所有祝福语弹完后，等1.5秒进入第3页
+            setTimeout(() => {
+                clearInterval(fireworkTimer);
+                enterPage3();
+            }, 1500);
+            return;
+        }
+        
+        const el = document.createElement('div');
+        el.className = 'blessing';
+        el.innerText = blessings[index];
+        
+        const x = Math.random() * 80 + 5;
+        const y = Math.random() * 80 + 5;
+        const size = Math.random() * 14 + 14;
+        const colors = ['#ffd93d', '#ff6b6b', '#6bcb77', '#4ecdc4', '#ff9ff3', '#feca57', '#fff'];
+        
+        el.style.left = x + '%';
+        el.style.top = y + '%';
+        el.style.fontSize = size + 'px';
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        
+        page2.appendChild(el);
+        index++;
+    }, 200);
+    
+    // 背景烟花
+    fireworkTimer = setInterval(() => createFirework(), 800);
+}
+
+function createFirework() {
+    const page2 = document.getElementById('page2');
+    const colors = ['#ffd93d', '#ff6b6b', '#6bcb77', '#4ecdc4', '#ff9ff3', '#feca57'];
+    
+    for (let i = 0; i < 8; i++) {
+        const fw = document.createElement('div');
+        fw.className = 'firework';
+        fw.style.left = Math.random() * 100 + '%';
+        fw.style.top = Math.random() * 100 + '%';
+        fw.style.background = colors[Math.floor(Math.random() * colors.length)];
+        fw.style.animationDuration = (Math.random() * 1 + 0.5) + 's';
+        page2.appendChild(fw);
+        setTimeout(() => fw.remove(), 2000);
+    }
+}
+
+// ===== 第3页：楷书逐字写出 =====
+function enterPage3() {
+    document.getElementById('page2').style.display = 'none';
+    document.getElementById('page3').style.display = 'block';
+    
+    // 第一行：祝李雨璇：
+    const line1Text = '祝李雨璇：';
+    const line1El = document.getElementById('line1');
+    line1El.innerHTML = '';
+    
+    [...line1Text].forEach((char, i) => {
+        const span = document.createElement('span');
+        span.className = 'char';
+        span.innerText = char;
+        span.style.animationDelay = (0.5 + i * 0.3) + 's';
+        line1El.appendChild(span);
+    });
+    
+    // 第二行：岁岁常欢愉，年年皆胜意，笑口常开
+    const line2Text = '岁岁常欢愉\n年年皆胜意\n笑口常开';
+    const line2El = document.getElementById('line2');
+    line2El.innerHTML = '';
+    
+    const lines = line2Text.split('\n');
+    let charDelay = 2.0; // 第二行开始延迟
+    
+    lines.forEach((line, lineIdx) => {
+        const lineDiv = document.createElement('div');
+        [...line].forEach((char) => {
+            const span = document.createElement('span');
+            span.className = 'char';
+            span.innerText = char;
+            span.style.animationDelay = charDelay + 's';
+            lineDiv.appendChild(span);
+            charDelay += 0.25;
+        });
+        if (lineIdx < lines.length - 1) {
+            lineDiv.appendChild(document.createElement('br'));
+            charDelay += 0.3;
+        }
+        line2El.appendChild(lineDiv);
+    });
+}
+</script>
+</body>
+</html>
